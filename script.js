@@ -1,74 +1,148 @@
 (() => {
   'use strict';
-  const english = {
-    skip:'Skip to content', navResearch:'Research', navPublications:'Publications', navExperience:'Background', navContact:'Contact',
-    role:'Ph.D. student in Computer Science', affiliation:'University of Tsukuba · Tsukuba, Japan',
-    bio:'My research focuses on AI for RNA therapeutics, particularly generative modeling and optimization of functional RNA and coding sequences, with related interests in single-cell omics and immunoinformatics.',
-    newTab:' (opens in a new tab)', researchHeading:'Research interests', rnaHeading:'RNA generative modeling', rnaText:'Generative design and optimization of functional RNA and coding sequences.', singleHeading:'Single-cell omics', singleText:'Representation learning for single-cell data with hybrid quantum–classical methods.', immuneHeading:'Immunoinformatics', immuneText:'Peptide–HLA interaction prediction and computational analysis of TCR–pMHC.',
-    publicationsHeading:'Publications & manuscripts', authorNote:'Also published as Yao Xuan. <sup>†</sup> Equal contribution.', published:'Published', acceptedLabel:'Preprint 2025', accepted:'Accepted', acceptedVenue:'(accepted)', preprint:'Preprint', underReview:'Under review', manuscript:'Research manuscript · Under review',
-    experienceHeading:'Education & experience', expected:'(expected)', tsukuba:'University of Tsukuba', phdDegree:'Ph.D. in Computer Science · In progress', supervisor:'Supervisor: ', jointMentors:'Joint mentors: ', sustech:'Southern University of Science and Technology', msDegree:'M.S. in Bioinformatics', hunan:'Hunan University', bsDegree:'B.S. in Biotechnology', internshipHeading:'Research internship', present:'Present', internRole:'Algorithm Research Intern · Software Algorithm Division', internText:'Research on hybrid quantum–classical algorithms for single-cell omics.', contactHeading:'Get in touch', contactText:'I welcome conversations about RNA modeling, computational biology, and related research.', backTop:'Back to top ↑'
-  };
-  const nodes = [...document.querySelectorAll('[data-i18n]')];
-  const chinese = {
-    "skip": "跳转到正文",
-    "navResearch": "研究",
-    "navPublications": "论文",
-    "navExperience": "经历",
-    "navContact": "联系",
-    "role": "计算机科学博士生",
-    "affiliation": "筑波大学 · 日本筑波",
-    "bio": "我的研究关注面向 RNA 治疗的人工智能方法，重点是功能 RNA 与编码序列的生成建模和优化，并涉及单细胞组学与免疫信息学。",
-    "newTab": "（新标签页打开）",
-    "researchHeading": "研究方向",
-    "rnaHeading": "RNA 生成建模",
-    "rnaText": "面向功能 RNA 与编码序列的生成设计和优化。",
-    "singleHeading": "单细胞组学",
-    "singleText": "单细胞数据的表征学习与量子–经典计算方法。",
-    "immuneHeading": "免疫信息学",
-    "immuneText": "肽–HLA 相互作用预测与 TCR–pMHC 计算分析。",
-    "publicationsHeading": "论文与手稿",
-    "authorNote": "论文署名亦见 Yao Xuan。<sup>†</sup> 表示同等贡献。",
-    "published": "已发表",
-    "acceptedLabel": "预印本 2025",
-    "accepted": "已接收",
-    "acceptedVenue": "（已接收）",
-    "preprint": "预印本",
-    "underReview": "审稿中",
-    "manuscript": "研究手稿 · 审稿中",
-    "experienceHeading": "教育与经历",
-    "expected": "（预计）",
-    "tsukuba": "筑波大学",
-    "phdDegree": "计算机科学 · 博士在读",
-    "supervisor": "导师：",
-    "jointMentors": "联合指导：",
-    "sustech": "南方科技大学",
-    "msDegree": "生物信息学 · 硕士",
-    "hunan": "湖南大学",
-    "bsDegree": "生物技术 · 学士",
-    "internshipHeading": "研究实习",
-    "present": "至今",
-    "internRole": "算法研究实习生 · 软件算法部",
-    "internText": "参与面向单细胞组学的量子–经典混合算法研究。",
-    "contactHeading": "学术交流",
-    "contactText": "欢迎就 RNA 建模、计算生物学及相关研究交流。",
-    "backTop": "返回顶部 ↑"
-  };
-  const button = document.querySelector('[data-language]');
-  let language = 'en';
-  try { const saved = localStorage.getItem('academic-language'); if (saved === 'zh' || saved === 'en') language = saved; } catch (_) {}
-  function render() {
-    const dict=language==='en'?english:chinese;
-    nodes.forEach(node=>{node.innerHTML=dict[node.dataset.i18n];});
-    document.documentElement.lang=language==='en'?'en':'zh-CN';
-    button.textContent=language==='en'?'中文':'EN';
-    button.setAttribute('aria-label',language==='en'?'切换为中文':'Switch to English');
-    document.querySelector('.nav').setAttribute('aria-label',language==='en'?'Main navigation':'主导航');
-    document.querySelector('.brand').setAttribute('aria-label',language==='en'?'Xuan Yao home':'Xuan Yao 首页');
-    document.querySelector('.portrait img').alt=language==='en'?'Portrait of Xuan Yao':'Xuan Yao 的照片';
-    document.querySelectorAll('.email').forEach(node=>node.setAttribute('aria-label',language==='en'?'Email: '+node.textContent:'电子邮箱：'+node.textContent));
-    document.querySelector('meta[name="description"]').content=language==='en'?'Xuan Yao, Computer Science Ph.D. student at the University of Tsukuba. AI for RNA therapeutics, single-cell omics, and immunoinformatics.':'Xuan Yao，筑波大学计算机科学博士生。研究方向包括面向 RNA 治疗的人工智能、单细胞组学与免疫信息学。';
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const bar = $('#masthead'), cover = $('.cover'), scenery = $('.landscape'), hero = $('.cover-copy');
+  const lang = $('#language'), menu = $('#menu'), dialog = $('#citation'), preview = $('pre');
+  const sections = all('nav a').map(link => ({ link, block: $(link.hash) }));
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 740px)');
+  const textPairs = all('[data-zh]').map(el => [el, el.textContent, el.dataset.zh]);
+  const labels = all('[data-label]').map(el => [el, el.getAttribute('aria-label'), el.dataset.label]);
+  const description = $('meta[name="description"]'), original = description.content;
+  let chinese = false, active, ticking = false, toastTimeout, copyTimeout;
+  try { chinese = localStorage.getItem('academic-language') === 'zh'; } catch {}
+  function translate() {
+    document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+    document.title = chinese ? '宣尧 Xuan Yao — 计算生物学' : 'Xuan Yao — Computational Biology';
+    description.content = chinese ? '宣尧，筑波大学计算机科学博士生，研究 RNA 设计与免疫信息学。' : original;
+    textPairs.forEach(([el,en,zh]) => { el.textContent = chinese ? zh : en; });
+    labels.forEach(([el,en,zh]) => el.setAttribute('aria-label',chinese ? zh : en));
+    lang.lang = chinese ? 'en' : 'zh-CN';
+    lang.querySelector('span').textContent = chinese ? 'EN' : '中文';
+    lang.setAttribute('aria-label',chinese ? 'Switch to English' : '切换为中文');
+    schedule();
   }
-  button.addEventListener('click',()=>{language=language==='en'?'zh':'en';render();try{localStorage.setItem('academic-language',language);}catch(_) {}});
-  document.querySelector('[data-year]').textContent=String(new Date().getFullYear());
-  render();
+  lang.addEventListener('click', () => {
+    const current = sections.find(s => s.link === active);
+    const y = current?.block.getBoundingClientRect().top;
+    chinese = !chinese;
+    translate();
+    if (current && y < 110 && current.block !== cover) {
+      const delta = current.block.getBoundingClientRect().top - y;
+      if (Math.abs(delta) > 1) window.scrollBy({top:delta,behavior:'instant'});
+    }
+    try { localStorage.setItem('academic-language', chinese ? 'zh' : 'en'); } catch {}
+  });
+  $('#year').textContent = new Date().getFullYear();
+  function expand(open) {
+    menu.setAttribute('aria-expanded',String(open));
+    bar.classList.toggle('open',open);
+  }
+  menu.addEventListener('click', event => {
+    const open = !bar.classList.contains('open');
+    expand(open);
+    if (open && event.detail === 0) sections[0].link.focus({preventScroll:true});
+  });
+  document.addEventListener('click', e => {
+    if (!bar.contains(e.target) || e.target.closest('a')) expand(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.shiftKey && e.target === menu && bar.classList.contains('open')) {
+      e.preventDefault();
+      sections[0].link.focus({preventScroll:true});
+    }
+    if (e.key === 'Escape' && bar.classList.contains('open')) { expand(false); menu.focus(); }
+  });
+  bar.addEventListener('focusout', e => { if (!bar.contains(e.relatedTarget)) expand(false); });
+  narrow.addEventListener('change', () => expand(false));
+  all('[data-photo]').forEach(b => b.addEventListener('click', () => {
+    const second = cover.classList.toggle('at-sea');
+    $('.counter b').textContent = second ? '02' : '01';
+  }));
+  const progress = $('.progress');
+  function update() {
+    ticking = false;
+    const y = Math.max(0,scrollY), h = cover.offsetHeight, full = Math.max(1,document.documentElement.scrollHeight - innerHeight);
+    let next = sections[0].link;
+    for (const {link,block} of sections) {
+      if (block.getBoundingClientRect().top < Math.min(innerHeight * .36,310)) next = link;
+    }
+    if (y + 3 >= full) next = sections[sections.length-1].link;
+    if (next !== active) {
+      active?.removeAttribute('aria-current');
+      next.setAttribute('aria-current','location');
+      active = next;
+    }
+    bar.classList.toggle('scrolled', y > h - 92);
+    progress.style.transform = 'scaleX(' + Math.min(1,y/full) + ')';
+    if (lessMotion.matches) return;
+    const t = Math.min(1, y/h);
+    scenery.style.transform = 'translate3d(0,'+(t*h*.32)+'px,0) scale('+(1+t*.055)+')';
+    hero.style.transform = 'translate3d(0,'+(t*h*.13)+'px,0)';
+    hero.style.opacity = String(Math.max(0,1 - t*1.65));
+  }
+  function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  lessMotion.addEventListener('change',schedule);
+  translate();
+  if ('IntersectionObserver' in window && !lessMotion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (!entry.target.matches(':focus-within')) {
+          entry.target.classList.add('arrived');
+          entry.target.addEventListener('animationend', () => entry.target.classList.remove('arrived'), {once:true});
+        }
+        observer.unobserve(entry.target);
+      }
+    },{rootMargin:'0px 0px 0px 0px'});
+    all('.rise').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight || el.matches(':target')) return;
+      observer.observe(el);
+    });
+  }
+  all('.cite').forEach(b => b.addEventListener('click',() => {
+    preview.textContent = document.getElementById(b.dataset.entry).content.textContent;
+    dialog.showModal();
+    preview.scrollTop = 0;
+  }));
+  $('.close').onclick = () => dialog.close();
+  dialog.addEventListener('click',e => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom)) dialog.close();
+  });
+  function notice(message) {
+    const toast = $('.toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'),2200);
+  }
+  async function copy(node,button) {
+    let ok = true;
+    try { await navigator.clipboard.writeText(node.textContent); }
+    catch {
+      const selection = getSelection(), range = document.createRange();
+      range.selectNodeContents(node);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      if (ok) selection.removeAllRanges();
+    }
+    const msg = ok ? (chinese ? '已复制' : 'Copied') : (chinese ? '已选中，请手动复制' : 'Selected. Copy manually.');
+    const copyIcon = button.querySelector('use');
+    if (ok) copyIcon.setAttribute('href','#i-check');
+    if (button.matches('.copy-bib')) {
+      const label = button.querySelector('span'), old = chinese ? '复制 BibTeX' : 'Copy BibTeX';
+      label.textContent = msg;
+      clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => { label.textContent = old; },1900);
+    } else notice(msg);
+    setTimeout(() => copyIcon.setAttribute('href','#i-copy'),1900);
+  }
+  $('.copy-bib').onclick = e => copy(preview,e.currentTarget);
+  $('.copy-mail').onclick = e => copy($('.address span'),e.currentTarget);
 })();

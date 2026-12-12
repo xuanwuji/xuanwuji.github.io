@@ -1,34 +1,24 @@
-# Xuan Yao — Academic Profile
+# Xuan Yao · Academic homepage
 
-Website: https://xuanwuji.github.io/
+[Visit the website](https://xuanwuji.github.io/)
 
-A restrained, bilingual academic homepage built with plain HTML, CSS, and JavaScript. The design emphasizes system typography, clear hierarchy, comfortable spacing, and accessible navigation.
+The first visit opens in English. The language switch saves the reader’s choice in local storage. The profile uses Xuan Yao and the bibliography follows the published author name Yao Xuan.
 
-English is the default for first-time visitors, including when JavaScript is unavailable. The language switcher preserves an explicit Chinese or English choice across visits.
+## Editing
 
-## Update content
+- `index.html` contains the English text, Chinese translations, advisor and lab links, profile links and BibTeX entries. Keep each citation in sync with its DOI.
+- `styles.css` defines the cover, reading layout, print styles and accessibility preferences.
+- `script.js` handles navigation, language, cover changes, scroll effects and citation copying. The text is readable with JavaScript disabled.
+- The landscape images, portrait, illustrations and typefaces are served locally. Newsreader and DM Sans are distributed under the SIL Open Font License. See [Newsreader](newsreader-OFL.txt) and [DM Sans](dm-sans-OFL.txt).
 
-- `index.html`: English biography, research interests, bibliography, education, and contact text.
-- `script.js`: Chinese and English translations, language switching, and saved preference.
-- `styles.css`: responsive layout and visual styling.
-- `portrait.jpg`: original portrait extracted from the author-provided CV.
+Keep the email address in its displayed form with a literal “at” in the text and clipboard. Leave phone numbers, raw email addresses, mail links and private CV files out of the site.
 
-Keep contact details as plain, obfuscated text. Do not add a telephone number, a raw email address, a mail link, or an unredacted CV file. Do not reconstruct email addresses in scripts or metadata. This text formatting reduces simple address harvesting but does not prevent all automated scraping.
+## Selected publications
 
-## Content and publication status
+- [National Science Review, 2026](https://doi.org/10.1093/nsr/nwag663)
+- [Biochemical and Biophysical Research Communications, 2026](https://doi.org/10.1016/j.bbrc.2026.153729)
+- [Briefings in Bioinformatics, 2025](https://doi.org/10.1093/bib/bbaf327)
 
-Profile and education follow the author-provided CV. Project descriptions are deliberately brief; training scales, performance figures, experimental details, and internal workflows are omitted.
+## Preview and publish
 
-The bibliography distinguishes published papers, an accepted paper, and a manuscript under review. Acceptance and manuscript status follow the CV; an acceptance claim is not inferred from a preprint. Published entries link to their DOI. Author spelling on published entries follows public bibliographic records, where the name appears as Yao Xuan. The profile uses the author's preferred name, Xuan Yao.
-
-Public references checked on 2026-10-25:
-
-- https://doi.org/10.1016/j.bbrc.2026.153729
-- https://doi.org/10.1093/bib/bbaf327
-- https://arxiv.org/abs/2508.11190
-
-## Preview and deployment
-
-Run `python3 -m http.server 4173` in this directory, then open http://localhost:4173.
-
-GitHub Pages serves the root of the `main` branch in `xuanwuji/xuanwuji.github.io`. The `.nojekyll` file enables direct static publishing. No external fonts, analytics, or runtime dependencies are required.
+Run `python3 -m http.server 4173 --bind 127.0.0.1` from the repository root and open [the local preview](http://127.0.0.1:4173/). GitHub Pages publishes the root of `main` directly. There is no build step.
