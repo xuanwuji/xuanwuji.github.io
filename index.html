@@ -4,21 +4,18 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <title>Xuan Yao — Computational Biology</title>
- <meta name="theme-color" content="#192f39">
+ <meta name="theme-color" content="#ebe3d8">
  <meta name="description" content="Xuan Yao is a Ph.D. student in computer science at the University of Tsukuba studying RNA design and immunoinformatics.">
  <meta property="og:title" content="Xuan Yao — University of Tsukuba">
  <meta property="og:description" content="Research in RNA design and immunoinformatics. Selected publications and academic background.">
  <meta property="og:type" content="profile">
- <meta property="og:image" content="https://xuanwuji.github.io/dusk.webp">
+ <meta property="og:image" content="https://xuanwuji.github.io/mountain.webp">
  <meta property="og:url" content="https://xuanwuji.github.io/">
  <link rel="canonical" href="https://xuanwuji.github.io/">
- <link rel="icon" href="./favicon.svg" type="image/svg+xml">
- <link rel="preload" as="image" href="./dusk.webp" fetchpriority="high">
- <link rel="preload" href="./newsreader.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="preload" href="./newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="./styles.css?v=20261212">
- <script src="./script.js?v=20261212" defer></script>
- <noscript><style>#masthead{position:absolute}.tools,.switcher,.copy-mail,.cite{display:none!important}.cover-foot .scroll{grid-column:2}</style></noscript>
+ <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
+ <link rel="stylesheet" href="./styles.css?v=20261212-m2">
+ <script src="./script.js?v=20261212-m2" defer></script>
+ <noscript><style>.tools,.copy-mail,.cite{display:none!important}</style></noscript>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -34,69 +31,59 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
 </svg>
 <a class="skip" href="#research"><span data-zh="跳到研究方向">Skip to research</span></a>
-<header id="masthead">
- <div class="mast-inner">
-  <a class="mark" href="#about" aria-label="Xuan Yao" lang="en"><span>X</span><em>Y</em></a>
-  <nav id="navigation" aria-label="Main navigation" data-label="主导航"><a href="#about"><span data-zh="关于">About</span></a><a href="#research"><span data-zh="研究">Research</span></a><a href="#publications"><span data-zh="论文">Publications</span></a><a href="#experience"><span data-zh="经历">Background</span></a><a href="#contact"><span data-zh="联系">Contact</span></a></nav>
-  <div class="tools">
-   <button id="language" lang="zh-CN" aria-label="切换为中文"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>中文</span></button>
-   <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-label="菜单"><i></i><i></i></button>
+<header id="about" aria-labelledby="name">
+ <picture class="landscape" aria-hidden="true">
+  <source media="(max-width: 700px)" srcset="./mountain-small.webp">
+  <img src="./mountain.webp" width="2560" height="1439" alt="" fetchpriority="high">
+ </picture>
+ <div class="wrap">
+  <div class="mast">
+   <a class="mark" href="#about" aria-label="Xuan Yao"><span>X</span><i>Y</i></a>
+   <div class="tools">
+    <button id="language" lang="zh-CN" aria-label="切换为中文"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>中文</span></button>
+    <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-label="菜单"><i></i><i></i></button>
+   </div>
+   <nav id="navigation" aria-label="Main navigation" data-label="主导航"><a href="#about"><span data-zh="关于">About</span></a><a href="#research"><span data-zh="研究方向">Research</span></a><a href="#publications"><span data-zh="论文">Publications</span></a><a href="#education"><span data-zh="教育背景">Education</span></a><a href="#experience"><span data-zh="工作经历">Work experience</span></a><a href="#contact"><span data-zh="联系">Contact</span></a></nav>
+  </div>
+  <div class="profile">
+   <div class="portrait"><img src="./portrait.jpg" width="1280" height="1707" alt="Xuan Yao" fetchpriority="high"></div>
+   <div class="identity">
+    <h1 id="name"><span class="english" lang="en">Xuan <em>Yao</em></span><span class="chinese" lang="zh-CN">宣尧</span></h1>
+    <p class="position"><span data-zh="计算机科学博士生">Ph.D. Student in Computer Science</span></p>
+    <p class="location"><span data-zh="筑波大学">University of Tsukuba</span><span class="place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-zh="日本 · 筑波">Tsukuba, Japan</span></span></p>
+   </div>
+   <div class="social"><a href="https://scholar.google.com/citations?user=Ke_GMwkAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg><span>Google Scholar</span></a><a href="https://github.com/xuanwuji" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/%E5%B0%A7-%E5%AE%A3-a47477367/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a><a href="#contact" aria-label="Email" data-label="电子邮箱"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-zh="邮箱">Email</span></a></div>
   </div>
  </div>
- <div class="progress" aria-hidden="true"></div>
 </header>
-<main>
- <section id="about" class="cover" aria-labelledby="name">
-  <div class="landscape" aria-hidden="true">
-   <img class="frame first" src="./dusk.webp" width="1859" height="846" alt="" fetchpriority="high">
-   <img class="frame second" src="./coast.webp" width="1860" height="845" alt="" fetchpriority="low">
-  </div>
-  <div class="cover-copy">
-   <div class="portrait"><img src="./portrait.jpg" width="1280" height="1707" alt="Xuan Yao" fetchpriority="high"></div>
-   <h1 id="name"><span class="english" lang="en">Xuan <em>Yao</em></span><span class="chinese" lang="zh-CN">宣尧</span></h1>
-   <p class="position"><span data-zh="计算机科学博士生">Ph.D. Student in Computer Science</span></p>
-   <p class="institution"><span data-zh="筑波大学">University of Tsukuba</span></p>
-   <div class="social"><a href="https://scholar.google.com/citations?user=Ke_GMwkAAAAJ" target="_blank" rel="noopener noreferrer" class="orb" aria-label="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg><span class="hint">Google Scholar</span></a><a href="https://github.com/xuanwuji" target="_blank" rel="noopener noreferrer" class="orb" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="hint">GitHub</span></a><a href="https://www.linkedin.com/in/%E5%B0%A7-%E5%AE%A3-a47477367/" target="_blank" rel="noopener noreferrer" class="orb" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="hint">LinkedIn</span></a><a href="#contact" class="orb" aria-label="Email" data-label="电子邮箱"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="hint"><span data-zh="邮箱">Email</span></span></a></div>
-  </div>
-  <div class="cover-foot">
-   <div class="place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-zh="日本 · 筑波">Tsukuba, Japan</span></div>
-   <a class="scroll" href="#research" aria-label="Scroll to research" data-label="向下浏览研究方向"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-   <div class="switcher" role="group" aria-label="Cover photographs" data-label="封面风景">
-    <span class="counter" aria-live="polite" aria-atomic="true"><b>01</b><span></span>02</span>
-    <button data-photo="prev" aria-label="Previous landscape" data-label="上一张风景"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <button data-photo="next" aria-label="Next landscape" data-label="下一张风景"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-   </div>
+<main class="wrap">
+ <section id="research" aria-labelledby="research-title">
+  <div class="section-heading"><h2 id="research-title"><span class="english" lang="en">Research <em>interests</em></span><span class="chinese" lang="zh-CN">研究方向</span></h2><span class="rule"></span></div>
+  <p class="intro"><span data-zh="从生物技术到生物信息学，我的研究逐渐聚焦于基因表达和免疫识别。">I trained in biotechnology and bioinformatics. I now use machine learning to study gene expression and immune recognition.</span></p>
+  <div class="studies">
+    <article class="study"><img src="./strand.svg" width="420" height="200" alt=""><div><h3><span data-zh="RNA 生成建模">RNA generative modeling</span></h3>
+     <p><span data-zh="我用全长 mRNA 模型研究编码区与非翻译区如何在不同细胞中协同调控表达。">I build models of full-length mRNA to study how coding and untranslated regions work together across cell types.</span></p>
+    </div></article>
+    <article class="study"><img src="./cell.svg" width="420" height="200" alt=""><div><h3><span data-zh="免疫信息学">Immunoinformatics</span></h3>
+     <p><span data-zh="我研究 HLA 分子呈递哪些肽段，以及 T 细胞受体如何识别这些复合物。">I study which peptides HLA molecules present and how T cell receptors recognize the resulting complexes.</span></p>
+    </div></article>
   </div>
  </section>
- <div class="paper-stock">
-  <section id="research" class="chapter spread">
-   <div class="intro rise"><div class="issue"><span>01</span><i></i></div><h2><span lang="en" class="english">Research <em>interests</em></span><span class="chinese" lang="zh-CN">研究方向</span></h2>
-    <p><span data-zh="从生物技术到生物信息学，我的研究逐渐聚焦于基因表达和免疫识别。">I trained in biotechnology and bioinformatics. I now use machine learning to study gene expression and immune recognition.</span></p>
-   </div>
-   <div class="studies">
-    <article class="study rise"><img src="./strand.svg" width="420" height="200" alt=""><h3><span data-zh="RNA 生成建模">RNA generative modeling</span></h3>
-     <p><span data-zh="我用全长 mRNA 模型研究编码区与非翻译区如何在不同细胞中协同调控表达。">I build models of full-length mRNA to study how coding and untranslated regions work together across cell types.</span></p>
-    </article>
-    <article class="study rise"><img src="./cell.svg" width="420" height="200" alt=""><h3><span data-zh="免疫信息学">Immunoinformatics</span></h3>
-     <p><span data-zh="我研究 HLA 分子呈递哪些肽段，以及 T 细胞受体如何识别这些复合物。">I study which peptides HLA molecules present and how T cell receptors recognize the resulting complexes.</span></p>
-    </article>
-   </div>
-  </section>
-  <section id="publications" class="chapter spread">
-   <div class="intro sticky rise"><div class="issue"><span>02</span><i></i></div><h2><span lang="en" class="english">Selected <em>publications</em></span><span class="chinese" lang="zh-CN">代表论文</span></h2>
-    <p><span data-zh="论文署名为 Yao Xuan。">I publish under the name Yao Xuan.</span><br><sup>†</sup> <span data-zh="共同第一作者">Equal contribution</span></p>
-    <a href="https://scholar.google.com/citations?user=Ke_GMwkAAAAJ" target="_blank" rel="noopener noreferrer" class="scholar-link"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg> Google Scholar <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-   </div>
-   <div class="papers"><article class="paper rise" id="paper-nsr">
-       <div class="citation-meta"><time>2026</time><span lang="en">National Science Review</span></div>
+ <section id="publications" aria-labelledby="publications-title">
+  <div class="section-heading"><h2 id="publications-title"><span class="english" lang="en">Selected <em>publications</em></span><span class="chinese" lang="zh-CN">代表论文</span></h2><span class="rule"></span><a href="https://scholar.google.com/citations?user=Ke_GMwkAAAAJ" target="_blank" rel="noopener noreferrer" class="scholar-link"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg> Google Scholar <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+  <div class="papers">
+   <article class="paper" id="paper-nsr">
+     <time>2026</time>
+     <div class="reference">
        <h3 lang="en"><a href="https://doi.org/10.1093/nsr/nwag663" target="_blank" rel="noopener noreferrer" >Quantum-boosted deep generative learning unveils the energy-landscape of single cell omics</a></h3>
        <p class="authors" lang="en">Feng-ao Wang<sup>†</sup>, Shaobo Chen<sup>†</sup>, <b>Yao Xuan</b><sup>†</sup>, Junwei Liu<sup>†</sup>, et al.</p>
-       <div class="paper-actions">
-         <span class="pages">nwag663</span>
-         <a href="https://doi.org/10.1093/nsr/nwag663" target="_blank" rel="noopener noreferrer" class="action">DOI <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+       <p class="venue" lang="en"><i>National Science Review</i> <span>nwag663</span></p>
+     </div>
+     <div class="paper-actions">
+       <a href="https://doi.org/10.1093/nsr/nwag663" target="_blank" rel="noopener noreferrer" class="action">DOI <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
          <button class="action cite" data-entry="bib-nsr" aria-haspopup="dialog"><span data-zh="引用">Cite</span> <span class="quote-mark" aria-hidden="true">”</span></button>
-       </div>
-       <template id="bib-nsr">@article{Wang2026nsr,
+     </div>
+     <template id="bib-nsr">@article{Wang2026nsr,
   title = {{Quantum-boosted deep generative learning unveils the energy-landscape of single cell omics}},
   author = {Wang, Feng-ao and Chen, Shaobo and Xuan, Yao and Liu, Junwei and Gao, Qi and Zhu, Hongdong and Hou, Junjie and Yuan, Lixin and Ji, Weizhi and Chen, Yongchang and Cheng, Jinyu and Yi, Chenxin and Wei, Hai and Ma, Yin and Wang, Chuan and Hu, Ping and Xu, Tao and Wen, Kai and Li, Yixue},
   journal = {National Science Review},
@@ -104,16 +91,18 @@
   pages = {nwag663},
   doi = {10.1093/nsr/nwag663}
 }</template>
-     </article><article class="paper rise" id="paper-bbrc">
-       <div class="citation-meta"><time>2026</time><span lang="en">Biochemical and Biophysical Research Communications</span></div>
+   </article><article class="paper" id="paper-bbrc">
+     <time>2026</time>
+     <div class="reference">
        <h3 lang="en"><a href="https://doi.org/10.1016/j.bbrc.2026.153729" target="_blank" rel="noopener noreferrer" >pHLA-Bi-Mamba: A pan-specific deep learning model for peptide-HLA-Ⅰ binding affinity and eluted ligand prediction</a></h3>
        <p class="authors" lang="en"><b>Yao Xuan</b><sup>†</sup>, Qiang Huang<sup>†</sup>, Qianting Yang, Yingyin Cao, Juanjuan Zhao, Furong Qi, Zheng Zhang</p>
-       <div class="paper-actions">
-         <span class="pages">819, 153729</span>
-         <a href="https://doi.org/10.1016/j.bbrc.2026.153729" target="_blank" rel="noopener noreferrer" class="action">DOI <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+       <p class="venue" lang="en"><i>Biochemical and Biophysical Research Communications</i> <span>819, 153729</span></p>
+     </div>
+     <div class="paper-actions">
+       <a href="https://doi.org/10.1016/j.bbrc.2026.153729" target="_blank" rel="noopener noreferrer" class="action">DOI <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
          <button class="action cite" data-entry="bib-bbrc" aria-haspopup="dialog"><span data-zh="引用">Cite</span> <span class="quote-mark" aria-hidden="true">”</span></button>
-       </div>
-       <template id="bib-bbrc">@article{Xuan2026bbrc,
+     </div>
+     <template id="bib-bbrc">@article{Xuan2026bbrc,
   title = {{pHLA-Bi-Mamba: A pan-specific deep learning model for peptide-HLA-Ⅰ binding affinity and eluted ligand prediction}},
   author = {Xuan, Yao and Huang, Qiang and Yang, Qianting and Cao, Yingyin and Zhao, Juanjuan and Qi, Furong and Zhang, Zheng},
   journal = {Biochemical and Biophysical Research Communications},
@@ -122,16 +111,18 @@
   pages = {153729},
   doi = {10.1016/j.bbrc.2026.153729}
 }</template>
-     </article><article class="paper rise" id="paper-bib">
-       <div class="citation-meta"><time>2025</time><span lang="en">Briefings in Bioinformatics</span></div>
+   </article><article class="paper" id="paper-bib">
+     <time>2025</time>
+     <div class="reference">
        <h3 lang="en"><a href="https://doi.org/10.1093/bib/bbaf327" target="_blank" rel="noopener noreferrer" >A roadmap for T cell receptor-peptide-bound major histocompatibility complex binding prediction by machine learning: glimpse and foresight</a></h3>
        <p class="authors" lang="en">Furong Qi<sup>†</sup>, Qiang Huang<sup>†</sup>, <b>Yao Xuan</b><sup>†</sup>, Yingyin Cao, Yunyun Shen, Yihan Ren, Zhe Liu, Zheng Zhang</p>
-       <div class="paper-actions">
-         <span class="pages">26(4), bbaf327</span>
-         <a href="https://doi.org/10.1093/bib/bbaf327" target="_blank" rel="noopener noreferrer" class="action">DOI <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+       <p class="venue" lang="en"><i>Briefings in Bioinformatics</i> <span>26(4), bbaf327</span></p>
+     </div>
+     <div class="paper-actions">
+       <a href="https://doi.org/10.1093/bib/bbaf327" target="_blank" rel="noopener noreferrer" class="action">DOI <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
          <button class="action cite" data-entry="bib-bib" aria-haspopup="dialog"><span data-zh="引用">Cite</span> <span class="quote-mark" aria-hidden="true">”</span></button>
-       </div>
-       <template id="bib-bib">@article{Qi2025bib,
+     </div>
+     <template id="bib-bib">@article{Qi2025bib,
   title = {{A roadmap for T cell receptor-peptide-bound major histocompatibility complex binding prediction by machine learning: glimpse and foresight}},
   author = {Qi, Furong and Huang, Qiang and Xuan, Yao and Cao, Yingyin and Shen, Yunyun and Ren, Yihan and Liu, Zhe and Zhang, Zheng},
   journal = {Briefings in Bioinformatics},
@@ -141,12 +132,14 @@
   pages = {bbaf327},
   doi = {10.1093/bib/bbaf327}
 }</template>
-     </article></div>
-  </section>
-  <section id="experience" class="chapter spread">
-   <div class="intro sticky rise"><div class="issue"><span>03</span><i></i></div><h2><span lang="en" class="english">Education &amp; <em>experience</em></span><span class="chinese" lang="zh-CN">教育与经历</span></h2></div>
-   <div class="timeline">
-    <article class="entry rise">
+   </article>
+  </div>
+  <p class="byline"><span data-zh="论文署名为 Yao Xuan。">I publish under the name Yao Xuan.</span> <span><sup>†</sup> <span data-zh="共同第一作者">Equal contribution</span></span></p>
+ </section>
+ <section id="education" aria-labelledby="education-title">
+  <div class="section-heading"><h2 id="education-title"><span class="english" lang="en">Education</span><span class="chinese" lang="zh-CN">教育背景</span></h2><span class="rule"></span></div>
+  <div class="timeline">
+   <article class="entry">
      <div class="period"><span data-zh="2025.10 至今">Oct 2025 – Present</span></div>
      <div><h3><span data-zh="筑波大学">University of Tsukuba</span></h3>
       <p><span data-zh="计算机科学博士在读，预计 2028 年 10 月毕业">Ph.D. in Computer Science, expected October 2028</span></p>
@@ -157,31 +150,36 @@
       </dl>
      </div>
     </article>
-    <article class="entry rise">
+   <article class="entry">
      <div class="period"><span data-zh="2022.09 – 2025.06">Sep 2022 – Jun 2025</span></div>
      <div><h3><span data-zh="南方科技大学">Southern University of Science and Technology</span></h3><p><span data-zh="生物信息学硕士">M.S. in Bioinformatics</span></p></div>
     </article>
-    <article class="entry rise">
+   <article class="entry">
      <div class="period"><span data-zh="2018.09 – 2022.06">Sep 2018 – Jun 2022</span></div>
      <div><h3><span data-zh="湖南大学">Hunan University</span></h3><p><span data-zh="生物技术学士">B.S. in Biotechnology</span></p></div>
     </article>
-    <article class="entry rise">
+  </div>
+ </section>
+ <section id="experience" aria-labelledby="experience-title">
+  <div class="section-heading"><h2 id="experience-title"><span class="english" lang="en">Work <em>experience</em></span><span class="chinese" lang="zh-CN">工作经历</span></h2><span class="rule"></span></div>
+  <div class="timeline">
+   <article class="entry">
      <div class="period"><span data-zh="2025.02 至今">Feb 2025 – Present</span></div>
      <div><h3><a href="https://www.qboson.com/" target="_blank" rel="noopener noreferrer" >QBoson <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h3><p><span data-zh="软件算法部 · 算法研究实习生">Algorithm Research Intern, Software Algorithm Division</span></p></div>
     </article>
-   </div>
-  </section>
- </div>
- <footer id="contact">
-  <div class="closing">
-   <div class="reach rise"><div class="issue"><span>04</span><i></i></div><h2><span lang="en" class="english">Get in <em>touch</em></span><span class="chinese" lang="zh-CN">学术交流</span></h2>
-    <div class="address"><span>s2536034 at u.tsukuba.ac.jp</span><button class="copy-mail" aria-label="Copy displayed email" data-label="复制页面上的邮箱文本"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
-    <div class="channels"><a href="https://scholar.google.com/citations?user=Ke_GMwkAAAAJ" target="_blank" rel="noopener noreferrer" ><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/xuanwuji" target="_blank" rel="noopener noreferrer" ><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://www.linkedin.com/in/%E5%B0%A7-%E5%AE%A3-a47477367/" target="_blank" rel="noopener noreferrer" ><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-   </div>
-   <div class="credit"><span>© <span id="year">2026</span> Xuan Yao</span><a href="#about"><span data-zh="回到页首">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
- </footer>
+ </section>
 </main>
+<footer id="contact" aria-labelledby="contact-title">
+ <div class="wrap">
+  <div class="reach">
+   <h2 id="contact-title"><span data-zh="联系方式">Get in touch</span></h2>
+   <div class="address"><span>s2536034 at u.tsukuba.ac.jp</span><button class="copy-mail" aria-label="Copy displayed email" data-label="复制页面上的邮箱文本"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+   <div class="channels"><a href="https://scholar.google.com/citations?user=Ke_GMwkAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#i-scholar"/></svg><span>Google Scholar</span></a><a href="https://github.com/xuanwuji" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a><a href="https://www.linkedin.com/in/%E5%B0%A7-%E5%AE%A3-a47477367/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a></div>
+  </div>
+  <div class="credit"><span>© <span id="year">2026</span> Xuan Yao</span><a href="#about"><span data-zh="回到页首">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</footer>
 <dialog id="citation" aria-labelledby="citation-title">
  <div class="dialog-top"><h2 id="citation-title">BibTeX</h2><button class="close" aria-label="Close" data-label="关闭">×</button></div>
  <pre tabindex="0"></pre><button class="copy-bib"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-zh="复制 BibTeX">Copy BibTeX</span></button>
