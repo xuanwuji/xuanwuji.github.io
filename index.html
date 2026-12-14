@@ -9,11 +9,11 @@
  <meta property="og:title" content="Xuan Yao — University of Tsukuba">
  <meta property="og:description" content="Research in RNA design and immunoinformatics. Selected publications and academic background.">
  <meta property="og:type" content="profile">
- <meta property="og:image" content="https://xuanwuji.github.io/mountain.webp">
+ <meta property="og:image" content="https://xuanwuji.github.io/mountain-1920.webp">
  <meta property="og:url" content="https://xuanwuji.github.io/">
  <link rel="canonical" href="https://xuanwuji.github.io/">
  <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
- <link rel="stylesheet" href="./styles.css?v=20261214">
+ <link rel="stylesheet" href="./styles.css?v=20261214-hd">
  <script src="./script.js?v=20261212-m2" defer></script>
  <noscript><style>.tools,.copy-mail,.cite{display:none!important}</style></noscript>
 </head>
@@ -32,9 +32,15 @@
 </svg>
 <a class="skip" href="#research"><span data-zh="跳到研究方向">Skip to research</span></a>
 <picture class="landscape" aria-hidden="true">
-  <source media="(max-width: 700px)" srcset="./mountain-small.webp">
-  <img src="./mountain.webp" width="2560" height="1439" alt="" fetchpriority="high">
- </picture>
+  <source media="(max-aspect-ratio: 3/5)" sizes="60vh"
+          srcset="./mountain-tall-648.webp 648w, ./mountain-tall-1080.webp 1080w, ./mountain-tall-1560.webp 1560w, ./mountain-tall-1778.webp 1778w">
+  <source media="(max-aspect-ratio: 1/1)" sizes="100vh"
+          srcset="./mountain-square-1200.webp 1200w, ./mountain-square-1920.webp 1920w, ./mountain-square-2560.webp 2560w">
+  <img src="./mountain-1920.webp" width="5272" height="2962" alt=""
+       sizes="(min-aspect-ratio: 16/9) 100vw, 178vh"
+       srcset="./mountain-1280.webp 1280w, ./mountain-1620.webp 1620w, ./mountain-1920.webp 1920w, ./mountain-2560.webp 2560w, ./mountain-3200.webp 3200w, ./mountain-3840.webp 3840w, ./mountain-5272.webp 5272w"
+       fetchpriority="high" decoding="async">
+</picture>
 <header id="about" aria-labelledby="name">
  <div class="wrap">
   <div class="mast">

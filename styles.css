@@ -13,7 +13,7 @@
   --serif:"Times New Roman","SimSun","宋体","Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC",Times,serif;
   --gutter:clamp(16px,2.1vw,30px);
   --when:clamp(144px,16vw,200px);
-  --frost:linear-gradient(112deg,rgba(240,255,253,.13),rgba(225,242,235,.035) 42%,rgba(202,232,223,.055)),rgba(6,28,33,.46);
+  --frost:linear-gradient(112deg,rgba(240,255,253,.13),rgba(225,242,235,.035) 42%,rgba(202,232,223,.055)),rgba(6,28,33,.49);
   --rim:inset 0 1px 0 #ffffff45,inset 0 -1px 1px #e9fff917,0 9px 36px #06161c1c;
 }
 *{box-sizing:border-box}
@@ -34,14 +34,12 @@ html[lang=en] .chinese,html[lang=zh-CN] .english{display:none}
 
 /* One image stays behind every section, including the footer. */
 .landscape{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.landscape img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-@media(min-width:801px){
-  .landscape img{width:calc(131% + 340px);object-position:50% 11%}
-}
+/* Match the cover sizing in the responsive picture without additional zoom. */
+.landscape img{width:100%;height:100%;object-fit:cover;object-position:50% 5%}
 .landscape::after{
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse 54% 330px at 31% 230px,rgba(6,29,34,.6),rgba(15,32,34,.24) 59%,transparent 94%),
-    linear-gradient(180deg,#071f243f,transparent 48%);
+    linear-gradient(180deg,#071f2414,transparent 36%);
 }
 #about{padding-top:21px}
 .mast,nav,.tools,#language,.social,.social a,.location,.place,.section-heading,.scholar-link,.paper-actions,.action,.reach,.channels,.channels a,.address,.copy-mail,.credit,.credit a,.dialog-top,.copy-bib,.close{display:flex;align-items:center}
@@ -50,7 +48,7 @@ html[lang=en] .chinese,html[lang=zh-CN] .english{display:none}
   padding:0 15px 0 28px;color:#102e31;border-radius:36px;
   background:linear-gradient(130deg,#fffdf2a8,#f4fbfc66),#f7f1e52e;
   border:1px solid #fff9;box-shadow:inset 0 1px 0 #ffffff95,0 5px 18px #061d2212;
-  -webkit-backdrop-filter:blur(19px) saturate(150%);backdrop-filter:blur(19px) saturate(150%);
+  -webkit-backdrop-filter:blur(13px) saturate(135%);backdrop-filter:blur(13px) saturate(135%);
 }
 .mark{font-size:34px;line-height:1;letter-spacing:-.12em;padding-right:8px}
 .mark i{margin-left:-.06em}
@@ -101,7 +99,7 @@ h1 em{font-weight:400;letter-spacing:-.043em}
 .social{
   width:fit-content;background:linear-gradient(110deg,#ffffff24,#def6f30a),#0a202972;
   border:1px solid #ffffff69;border-radius:26px;padding:3px 5px;margin-top:17px;font-size:15px;
-  -webkit-backdrop-filter:blur(15px) saturate(150%);backdrop-filter:blur(15px) saturate(150%);
+  -webkit-backdrop-filter:blur(9px) saturate(135%);backdrop-filter:blur(9px) saturate(135%);
   box-shadow:0 3px 16px #0618181c,inset 0 1px #ffffff24;
 }
 .social a{justify-content:center;gap:7px;min-height:35px;padding:0 13px;border-radius:22px;transition:background-color .15s}
@@ -113,7 +111,7 @@ main.wrap{display:grid;gap:var(--gap)}
 #research,#publications,.history,#contact,dialog{
   background:var(--frost);border:1px solid #ffffff60;
   box-shadow:var(--rim);border-radius:var(--radius);text-shadow:0 1px 3px #00151e2b;
-  -webkit-backdrop-filter:blur(13px) saturate(146%) brightness(.92);backdrop-filter:blur(13px) saturate(146%) brightness(.92);
+  -webkit-backdrop-filter:blur(6px) saturate(123%) brightness(.94);backdrop-filter:blur(6px) saturate(123%) brightness(.94);
 }
 #research,#publications,.history{padding:28px var(--inset) 30px}
 section{scroll-margin-top:22px}
@@ -201,7 +199,7 @@ html[lang=zh-CN] .reach h2{font-size:16px}
   .close:hover{background:#ffffff29}
 }
 @media(min-width:1700px){
-  .landscape::after{background:radial-gradient(ellipse 28% 325px at 43% 243px,#041e24b5,#09282d66 55%,transparent),linear-gradient(180deg,#071f2438,transparent 45%)}
+  .landscape::after{background:radial-gradient(ellipse 28% 325px at 43% 243px,#041e24b5,#09282d66 55%,transparent),linear-gradient(180deg,#071f2410,transparent 38%)}
 }
 @media(max-width:1030px){
   .wrap{width:min(1100px,100% - 8vw)}
@@ -225,7 +223,6 @@ html[lang=zh-CN] .reach h2{font-size:16px}
   #about{padding-top:14px}
   #research,#publications,.history{padding-block:22px 24px}
   .mark{font-size:31px}
-  .landscape img{object-position:45% 50%}
   .landscape::after{background:linear-gradient(180deg,#06141b22,#051f2a87 125px,#0923320f 380px)}
   .tools{gap:13px}
   #menu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:40px;height:44px;margin-right:-7px}
